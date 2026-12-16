@@ -224,3 +224,35 @@ if(cv&&cv.getContext){
   }
 }
 })();
+
+/* ---------- trilha sonora (desligada por padrão; toca só após clique) ---------- */
+(function(){
+  var btn=document.getElementById('sndBtn'),au=document.getElementById('sndAudio');
+  if(!btn||!au)return;
+  var VOL=0.35,FADE=900,timer=null,KEY='trilhaSonora';
+  function fade(to,done){
+    clearInterval(timer);
+    var from=au.volume,t0=performance.now();
+    timer=setInterval(function(){
+      var k=Math.min(1,(performance.now()-t0)/FADE);
+      au.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+      if(k>=1){clearInterval(timer);if(done)done();}
+    },40);
+  }
+  function setState(on){
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.setAttribute('aria-label',on?'Desligar trilha sonora':'Ligar trilha sonora');
+    btn.title=btn.getAttribute('aria-label');
+    try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}
+  }
+  btn.addEventListener('click',function(){
+    if(au.paused){
+      au.volume=0;
+      var p=au.play();
+      if(p&&p.then){p.then(function(){setState(true);fade(VOL)}).catch(function(){setState(false)})}else{setState(true);fade(VOL)}
+    }else{
+      fade(0,function(){au.pause()});
+      setState(false);
+    }
+  });
+})();
