@@ -504,7 +504,7 @@ h2.rv.in::after{transform:scaleX(1)}
 .mini.decor{display:grid;place-items:center}
 
 @media(min-width:760px){
-  .statgrid{grid-template-columns:repeat(4,1fr)}
+  .statgrid{grid-template-columns:repeat(3,1fr)}
   .mset img{height:240px}
   .exp{padding:104px 0 110px}
   .exp-photos{grid-template-columns:1.1fr 1fr;gap:48px}
@@ -642,7 +642,6 @@ h2.rv.in::after{transform:scaleX(1)}
 .shot.ari-shot{aspect-ratio:2/3;width:min(320px,80vw);overflow:hidden}
 .shot.ari-shot img{width:100%;height:100%;object-fit:contain;object-position:50% 50%;translate:none!important}
 .ceo img{object-fit:contain;translate:none!important}
-.mini.real img[src*="luminarias-full"]{object-fit:contain;background:var(--navy)}
 .port .pm:has(> img){aspect-ratio:9/16;background:var(--deep)}
 .port .pm:has(> img) img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
 .port .pcard:has(.pm > img){align-self:stretch}
